@@ -1,0 +1,127 @@
+extends CharacterBody2D
+
+# movimentação e integração da animação feita com ajuda de ia generativa
+
+
+const FRAME_SIZE := Vector2i(32, 32)
+const IDLE_FRAMES := 8
+const WALK_FRAMES := 4
+const ANIM_ROWS: Array[String] = [
+	"idle_down", "idle_up", "idle_left", "idle_right",
+	"walk_down", "walk_up", "walk_left", "walk_right",
+]
+
+@export var sheet: Texture2D
+@export var speed: float = 60.0
+@export_group("Animação")
+@export var idle_fps: float = 4.0
+@export var walk_fps: float = 8.0
+## Move o sprite para que a origem do nó fique nos PÉS do Pipo (bom para Y-sort).
+@export var origin_at_feet: bool = true
+@export_group("Input")
+@export var action_left: StringName = &"left"
+@export var action_right: StringName = &"right"
+@export var action_up: StringName = &"up"
+@export var action_down: StringName = &"down"
+
+## Desligue para travar o Pipo (diálogos, cutscenes...). Ele continua em idle.
+var can_move: bool = true
+## "down", "up", "left" ou "right"
+var facing: String = "down"
+
+# //
+var celerando = false
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+
+func _ready() -> void:
+	if sheet == null:
+		push_error("Pipo: arraste o pipo_spritesheet.png para o campo 'Sheet' no Inspector.")
+		return
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST  # pixel art sem borrar
+	if origin_at_feet:
+		sprite.offset = Vector2(0, -14)
+	sprite.sprite_frames = _build_frames()
+	sprite.play("idle_down")
+	# //
+	
+	
+
+
+func _physics_process(_delta: float) -> void:
+	var dir := Vector2.ZERO
+	if can_move:
+		dir = Input.get_vector(action_left, action_right, action_up, action_down)
+	velocity = dir * speed
+	if velocity.x != 0 or velocity.y != 0:
+		if Input.is_action_pressed("action_speed"):
+			
+			velocity.x *= 2
+			velocity.y *= 2
+			
+			if !celerando:
+				runAnim()
+				celerando = true
+		if Input.is_action_just_released("action_speed"):
+			runAnim(false)
+			celerando = false
+	move_and_slide()
+	_update_animation(dir)
+	if velocity == Vector2.ZERO and celerando:
+		runAnim(false)
+		celerando = false
+		
+	
+	# //
+
+
+func _update_animation(dir: Vector2) -> void:
+	if sprite.sprite_frames == null:
+		return
+	if dir == Vector2.ZERO:
+		_play("idle_" + facing)
+		return
+	if absf(dir.x) > absf(dir.y):
+		facing = "right" if dir.x > 0.0 else "left"
+	else:
+		facing = "down" if dir.y > 0.0 else "up"
+	_play("walk_" + facing)
+
+
+func _play(anim: String) -> void:
+	if sprite.animation != anim:
+		sprite.play(anim)
+
+
+func _build_frames() -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	if frames.has_animation("default"):
+		frames.remove_animation("default")
+	for row in ANIM_ROWS.size():
+		var anim: String = ANIM_ROWS[row]
+		frames.add_animation(anim)
+		frames.set_animation_loop(anim, true)
+		frames.set_animation_speed(anim, idle_fps if anim.begins_with("idle") else walk_fps)
+		var count := IDLE_FRAMES if anim.begins_with("idle") else WALK_FRAMES
+		for col in count:
+			var tex := AtlasTexture.new()
+			tex.atlas = sheet
+			tex.region = Rect2(col * FRAME_SIZE.x, row * FRAME_SIZE.y, FRAME_SIZE.x, FRAME_SIZE.y)
+			frames.add_frame(anim, tex)
+	return frames
+
+# //
+
+func runAnim(start=true):
+	var tween = create_tween()
+	tween.set_ease(Tween.EASE_IN)
+	if start:
+		tween.tween_property($Camera2D, "zoom", Vector2(2.05, 2.05), .2)
+	else:
+		tween.tween_property($Camera2D, "zoom", Vector2(2, 2), .5)
+	
+	
+	
+	
+	

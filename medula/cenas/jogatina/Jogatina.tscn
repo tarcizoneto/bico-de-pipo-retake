@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bbq0pya4nd3ul"]
+
+[ext_resource type="PackedScene" uid="uid://cek8bs4py4cvu" path="res://medula/cenas/jogatina/salas/quitanda/Quitanda.tscn" id="1_1eoto"]
+[ext_resource type="Script" uid="uid://g3msg22jxqa3" path="res://medula/cenas/jogatina/jogatina.gd" id="1_gs57s"]
+[ext_resource type="PackedScene" uid="uid://cbwrs7h8cs1wt" path="res://medula/cenas/jogatina/pipo/Pipo.tscn" id="2_gs57s"]
+
+[node name="Jogatina" type="Node2D" unique_id=58764570]
+script = ExtResource("1_gs57s")
+escalaPipoQuitanda = Vector2(0.85, 0.85)
+
+[node name="Quitanda" parent="." unique_id=1483189574 instance=ExtResource("1_1eoto")]
+
+[node name="Pipo" parent="." unique_id=731996214 instance=ExtResource("2_gs57s")]
+position = Vector2(960, 540)
+speed = 120.0
+
+[connection signal="visibility_changed" from="Quitanda" to="." method="_on_quitanda_visibility_changed"]
