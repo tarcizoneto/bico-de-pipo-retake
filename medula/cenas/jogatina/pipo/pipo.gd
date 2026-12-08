@@ -31,6 +31,7 @@ var facing: String = "down"
 
 # //
 var celerando = false
+var colisoesPassadas = []
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -74,6 +75,23 @@ func _physics_process(_delta: float) -> void:
 		
 	
 	# //
+	#var colisoesAtuais = []
+	#
+	#for i in get_slide_collision_count():
+		#var objetoColisao = get_slide_collision(i).get_collider()
+		#if objetoColisao not in colisoesAtuais:
+			#colisoesAtuais.append(objetoColisao)
+		#
+		#for objeto in colisoesAtuais:
+			#if objeto not in colisoesPassadas:
+				#_on_body_entered(objeto)
+		#
+		#for objeto in colisoesPassadas:
+			#if objeto not in colisoesAtuais:
+				#_on_body_exited(objeto)
+			#
+			#
+	#colisoesPassadas = colisoesAtuais
 
 
 func _update_animation(dir: Vector2) -> void:
@@ -125,3 +143,17 @@ func runAnim(start=true):
 	
 	
 	
+
+
+
+
+func _on_area_entered(area: Area2D) -> void:
+	print(area.name)
+	#match area.name:
+		#'Balcao':
+			#print('toquei no balcao')
+
+
+func _on_area_exited(area: Area2D) -> void:
+	print(area.name)
+	print(area.get_parent().name)
