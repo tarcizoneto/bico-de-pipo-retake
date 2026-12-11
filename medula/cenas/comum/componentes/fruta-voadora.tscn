@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bl7gy5nbo52pd"]
+
+[ext_resource type="Texture2D" uid="uid://dnxervnntqkie" path="res://medula/cenas/jogatina/salas/quitanda/interativos/caixotes/texturas/laranja.png" id="1_icb44"]
+[ext_resource type="Script" uid="uid://rktsd5c1vif4" path="res://medula/cenas/comum/componentes/fruta_voadora.gd" id="2_mj2bb"]
+
+[node name="ItemTextura" type="TextureRect" unique_id=166151177]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_icb44")
+script = ExtResource("2_mj2bb")

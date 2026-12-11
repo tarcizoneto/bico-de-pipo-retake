@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bbq0pya4nd3ul"]
+
+[ext_resource type="PackedScene" uid="uid://cek8bs4py4cvu" path="res://medula/cenas/jogatina/salas/quitanda/Quitanda.tscn" id="1_1eoto"]
+[ext_resource type="Script" uid="uid://g3msg22jxqa3" path="res://medula/cenas/jogatina/jogatina.gd" id="1_gs57s"]
+[ext_resource type="PackedScene" uid="uid://cbwrs7h8cs1wt" path="res://medula/cenas/jogatina/pipo/Pipo.tscn" id="2_gs57s"]
+[ext_resource type="Script" uid="uid://qymfkvxd3gfo" path="res://medula/cenas/comum/componentes/inventario.gd" id="4_f6gm8"]
+[ext_resource type="Texture2D" uid="uid://bk44ft70ynrgl" path="res://medula/cenas/comum/texturas/inventario-bg.png" id="4_gtob7"]
+[ext_resource type="FontFile" uid="uid://qllys0hv55ua" path="res://medula/fontes/PixelifySans-Medium.ttf" id="5_f6gm8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5t5vs"]
+font = ExtResource("5_f6gm8")
+font_size = 48
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Jogatina" type="Node2D" unique_id=58764570]
+script = ExtResource("1_gs57s")
+
+[node name="Quitanda" parent="." unique_id=1483189574 instance=ExtResource("1_1eoto")]
+y_sort_enabled = true
+
+[node name="Pipo" parent="Quitanda" unique_id=731996214 instance=ExtResource("2_gs57s")]
+position = Vector2(640, 270)
+scale = Vector2(0.5, 0.5)
+speed = 180.0
+walk_fps = 12.0
+
+[node name="Timer" type="Timer" parent="Quitanda/Pipo" unique_id=78964834]
+
+[node name="Inventario" type="CanvasLayer" parent="." unique_id=228596694]
+visible = false
+script = ExtResource("4_f6gm8")
+
+[node name="ColorRect" type="ColorRect" parent="Inventario" unique_id=308530345]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.43137255)
+
+[node name="Background" type="TextureRect" parent="Inventario/ColorRect" unique_id=2098233197]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -448.0
+offset_top = -324.0
+offset_right = 448.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_gtob7")
+
+[node name="GridContainer" type="GridContainer" parent="Inventario/ColorRect/Background" unique_id=435616896]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -384.0
+offset_top = -512.0
+offset_right = 384.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Inventario/ColorRect/Background" unique_id=246168523]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 96.0
+offset_top = 52.0
+offset_right = -96.0
+offset_bottom = 91.0
+grow_horizontal = 2
+text = "Inventário de frutas"
+label_settings = SubResource("LabelSettings_5t5vs")
+horizontal_alignment = 1
+
+[connection signal="visibility_changed" from="Quitanda" to="." method="_on_quitanda_visibility_changed"]
+
+[editable path="Quitanda"]
+[editable path="Quitanda/Balcao/Pedido"]
+[editable path="Quitanda/Caixotes/Maca"]
+[editable path="Quitanda/Caixotes/Laranja"]
+[editable path="Quitanda/Caixotes/Limao"]
+[editable path="Quitanda/Caixotes/Banana"]
+[editable path="Quitanda/Pipo"]

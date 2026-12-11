@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b6080mou81x4y"]
+
+[ext_resource type="Texture2D" uid="uid://cddbt4kwgpgl8" path="res://medula/cenas/comum/texturas/item.png" id="1_o8nst"]
+[ext_resource type="Texture2D" uid="uid://dnxervnntqkie" path="res://medula/cenas/jogatina/salas/quitanda/interativos/caixotes/texturas/laranja.png" id="2_dn8p3"]
+[ext_resource type="FontFile" uid="uid://qllys0hv55ua" path="res://medula/fontes/PixelifySans-Medium.ttf" id="3_ywntl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kffko"]
+font = ExtResource("3_ywntl")
+font_size = 64
+shadow_size = 16
+shadow_color = Color(0, 0, 0, 0.5647059)
+
+[node name="Item" type="TextureRect" unique_id=232971410]
+custom_minimum_size = Vector2(140, 140)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1920.0
+offset_top = -1080.0
+offset_right = -1780.0
+offset_bottom = -940.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("1_o8nst")
+
+[node name="ItemTextura" type="TextureRect" parent="." unique_id=2042000809]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(70, 70)
+texture = ExtResource("2_dn8p3")
+
+[node name="Quantidade" type="Label" parent="." unique_id=2098372257]
+layout_mode = 1
+offset_left = 11.0
+offset_top = -3.0
+offset_right = 51.0
+offset_bottom = 74.0
+text = "0"
+label_settings = SubResource("LabelSettings_kffko")

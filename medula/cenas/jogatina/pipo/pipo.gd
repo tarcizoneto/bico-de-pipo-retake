@@ -32,7 +32,10 @@ var facing: String = "down"
 # //
 var celerando = false
 var colisoesPassadas = []
+var focoInterativo = null
+var ativo = true
 
+@onready var scaleCamNormal = $Camera2D.zoom
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
@@ -58,8 +61,9 @@ func _physics_process(_delta: float) -> void:
 	if velocity.x != 0 or velocity.y != 0:
 		if Input.is_action_pressed("action_speed"):
 			
-			velocity.x *= 2
-			velocity.y *= 2
+			velocity.x *= 1.5
+			velocity.y *= 1.5
+			walk_fps *= 1.5
 			
 			if !celerando:
 				runAnim()
@@ -92,6 +96,14 @@ func _physics_process(_delta: float) -> void:
 			#
 			#
 	#colisoesPassadas = colisoesAtuais
+	
+	if get_parent().visible:
+		ativo = true
+		can_move = true
+	else:
+		ativo = false
+		can_move = false
+	
 
 
 func _update_animation(dir: Vector2) -> void:
@@ -135,9 +147,10 @@ func runAnim(start=true):
 	var tween = create_tween()
 	tween.set_ease(Tween.EASE_IN)
 	if start:
-		tween.tween_property($Camera2D, "zoom", Vector2(2.05, 2.05), .2)
+		tween.tween_property($Camera2D, "zoom", scaleCamNormal * 1.05, .2)
+		print(scaleCamNormal * 1.05)
 	else:
-		tween.tween_property($Camera2D, "zoom", Vector2(2, 2), .5)
+		tween.tween_property($Camera2D, "zoom", scaleCamNormal, .5)
 	
 	
 	
@@ -149,11 +162,33 @@ func runAnim(start=true):
 
 func _on_area_entered(area: Area2D) -> void:
 	print(area.name)
-	#match area.name:
-		#'Balcao':
-			#print('toquei no balcao')
+	var objeto = area.get_parent()
+	area.entrar()
+	focoInterativo = area
 
 
 func _on_area_exited(area: Area2D) -> void:
-	print(area.name)
-	print(area.get_parent().name)
+	var objeto = area.get_parent()
+	if area.dicaAtiva:
+		area.sair()
+	if focoInterativo != null:
+		if focoInterativo.name == area.name:
+			focoInterativo = null
+
+
+func _input(event: InputEvent) -> void:
+	if ativo:
+		if Input.is_action_just_pressed("ui-interacte") and focoInterativo:
+			handleInteracao()
+
+func handleInteracao():
+	var objeto = focoInterativo.get_parent()
+	match focoInterativo.name:
+		'Pedido':
+			objeto.criarPedido()
+		'Fruta':
+			objeto.abrirCaixote()
+		_:
+			return
+	focoInterativo.sair()
+	focoInterativo = null
