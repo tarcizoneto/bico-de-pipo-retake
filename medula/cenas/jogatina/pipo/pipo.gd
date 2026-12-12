@@ -100,9 +100,11 @@ func _physics_process(_delta: float) -> void:
 	if get_parent().visible:
 		ativo = true
 		can_move = true
+		$Camera2D.enabled = true
 	else:
 		ativo = false
 		can_move = false
+		$Camera2D.enabled = false
 	
 
 
@@ -161,13 +163,17 @@ func runAnim(start=true):
 
 
 func _on_area_entered(area: Area2D) -> void:
-	print(area.name)
+	if 'Entrar' in area.name:
+		handleEntreSalas(area)
+		return
 	var objeto = area.get_parent()
 	area.entrar()
 	focoInterativo = area
 
 
 func _on_area_exited(area: Area2D) -> void:
+	if 'Entrar' in area.name:
+		return
 	var objeto = area.get_parent()
 	if area.dicaAtiva:
 		area.sair()
@@ -181,11 +187,24 @@ func _input(event: InputEvent) -> void:
 		if Input.is_action_just_pressed("ui-interacte") and focoInterativo:
 			handleInteracao()
 
+func handleEntreSalas(area):
+	print('trocando '+str(area))
+	match area.name:
+		'EntrarQuitanda':
+			get_parent().get_parent().entrarSala('Rua', 'Quitanda')
+			#position = Vector2(216.0, 664.0)
+		'EntrarRua':
+			get_parent().get_parent().entrarSala('Quitanda', 'Rua')
+			#position = Vector2(640.0, 270.0)
+
 func handleInteracao():
 	var objeto = focoInterativo.get_parent()
 	match focoInterativo.name:
 		'Pedido':
-			objeto.criarPedido()
+			if len(medula.pipo.pedidoAberto.frutas.keys()) == 0:
+				objeto.criarPedido()
+			else:
+				objeto.pedidoJaExistente()
 		'Fruta':
 			objeto.abrirCaixote()
 		_:

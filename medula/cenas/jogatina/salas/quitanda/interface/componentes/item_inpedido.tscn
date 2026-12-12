@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://rhgbe2qeuiry"]
+
+[ext_resource type="FontFile" uid="uid://cd6gno8lc7gse" path="res://medula/fontes/PixelifySans-Regular.ttf" id="1_wbk33"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ulcww"]
+font = ExtResource("1_wbk33")
+font_size = 32
+font_color = Color(0.48235294, 0.5686275, 0.62352943, 1)
+
+[node name="Item-inpedido" type="Label" unique_id=651818374]
+label_settings = SubResource("LabelSettings_ulcww")

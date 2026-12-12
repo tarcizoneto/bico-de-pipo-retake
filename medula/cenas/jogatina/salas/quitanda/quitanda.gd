@@ -21,10 +21,16 @@ func  _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if visible:
 		if Input.is_action_just_pressed('ui-back'):
-			if frutaAberta:
-				frutaAberta = null
-				$Pipo.can_move = true
-				$PegaFruta/AnimationPlayer.play("focus-exit")
+			match foco:
+				'caixote':
+					if frutaAberta:
+						frutaAberta = null
+						$Pipo.can_move = true
+						$PegaFruta/AnimationPlayer.play("focus-exit")
+				'pedido':
+						$Pipo.can_move = true
+						$Popups/Nota/AnimationPlayer.play("hide")
+			foco = null
 		elif Input.is_action_just_pressed("ui-grab"):
 			if frutaAberta:
 				pegarFruta()

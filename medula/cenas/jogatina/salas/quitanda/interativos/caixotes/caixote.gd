@@ -18,3 +18,4 @@ func _process(delta: float) -> void:
 
 func abrirCaixote():
 	get_parent().get_parent().abrirCaixote(fruta, $Sprite2D.texture, texturaFrutaSolo)
+	get_parent().get_parent().foco = 'caixote'
